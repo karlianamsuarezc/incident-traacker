@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import { fetchIncidents } from "@/lib/api";
 import { Incident } from "@/types/incident";
 import IncidentTrackerClient from "@/components/IncidentTrackerClient";
 
-export default async function HomePage() {
+async function IncidentsLoader() {
   let initialIncidents: Incident[] = [];
   let fetchError: string | null = null;
 
@@ -15,6 +16,19 @@ export default async function HomePage() {
         : "Error inesperado al cargar las incidencias.";
   }
 
+  if (fetchError) {
+    return (
+      <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        {fetchError} Verifica que el backend esté corriendo en{" "}
+        <code className="font-mono">http://localhost:4000</code>.
+      </div>
+    );
+  }
+
+  return <IncidentTrackerClient initialIncidents={initialIncidents} />;
+}
+
+export default function HomePage() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-4xl px-4 py-10">
@@ -30,14 +44,15 @@ export default async function HomePage() {
           </p>
         </header>
 
-        {fetchError ? (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-            {fetchError} Verifica que el backend esté corriendo en{" "}
-            <code className="font-mono">http://localhost:4000</code>.
-          </div>
-        ) : (
-          <IncidentTrackerClient initialIncidents={initialIncidents} />
-        )}
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
+              Cargando incidencias...
+            </div>
+          }
+        >
+          <IncidentsLoader />
+        </Suspense>
       </div>
     </main>
   );

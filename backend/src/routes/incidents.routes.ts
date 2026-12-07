@@ -74,7 +74,17 @@ router.post("/", (req: Request, res: Response) => {
 
 // PATCH /api/incidents/:id/resolve
 router.patch("/:id/resolve", (req: Request, res: Response) => {
-  const { id } = req.params;
+  const rawId = req.params.id;
+  const id = Array.isArray(rawId) ? rawId[0] : rawId;
+
+  if (!id || typeof id !== "string") {
+    res.status(400).json({
+      error: "Invalid id",
+      message: "El identificador de la incidencia no es válido.",
+    });
+    return;
+  }
+
   const updated = resolveIncident(id);
 
   if (!updated) {
