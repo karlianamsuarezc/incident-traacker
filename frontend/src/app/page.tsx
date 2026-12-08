@@ -8,7 +8,8 @@ import { fetchIncidents } from "@/lib/api";
 // Tipos TypeScript que describen la forma de una incidencia.
 import { Incident } from "@/types/incident";
 
-// Componente de cliente que recibe los datos iniciales y maneja filtros, creación y resolución.
+// Componente de cliente que recibe los datos iniciales y maneja filtros, 
+// creación y resolución.
 import IncidentTrackerClient from "@/components/IncidentTrackerClient";
 
 // Componente asíncrono en el servidor encargado de obtener las incidencias iniciales.
