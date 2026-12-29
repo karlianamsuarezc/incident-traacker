@@ -1,6 +1,3 @@
-# incident-traacker
-challenge
-
 # Incident Tracker
 
 Aplicación full-stack contenerizada para gestionar y resolver incidencias técnicas, construida con **Express + TypeScript** en el backend y **Next.js (App Router) + Tailwind CSS** en el frontend, orquestada con **Docker Compose** y diseñada para desplegarse en **AWS**.
